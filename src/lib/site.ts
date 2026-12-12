@@ -40,8 +40,9 @@ export async function listed() {
   return (await allPages()).filter((p) => p.data.date && p.id.startsWith('posts/'));
 }
 
+// Feeds carry every dated page — the Zola feed included About too.
 export async function feedPages() {
-  return listed();
+  return (await allPages()).filter((p) => Boolean(p.data.date));
 }
 
 export async function tags() {

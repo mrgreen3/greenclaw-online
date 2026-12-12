@@ -1,0 +1,7 @@
+---
+import Base from '../../layouts/Base.astro';
+import Listing from '../../components/Listing.astro';
+import { listed, SITE } from '../../lib/site';
+const posts = await listed();
+---
+<Base url={`${SITE.url}/posts/`} title="Posts"><Listing pages={posts} /></Base>

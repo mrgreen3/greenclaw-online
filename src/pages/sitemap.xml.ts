@@ -1,7 +1,7 @@
 import { allPages, tags, listed, permalink, SITE } from '../lib/site';
 
 export async function GET() {
-  const urls = [`${SITE.url}/`, `${SITE.url}/tags/`];
+  const urls = [`${SITE.url}/`, `${SITE.url}/posts/`, `${SITE.url}/tags/`];
   for (const p of await allPages()) urls.push(permalink(p));
   const pages = Math.ceil((await listed()).length / SITE.perPage);
   for (let i = 1; i <= pages; i++) urls.push(`${SITE.url}/page/${i}/`);
