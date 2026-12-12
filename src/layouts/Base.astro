@@ -1,0 +1,105 @@
+---
+import '@fontsource-variable/jetbrains-mono';
+import { SITE } from '../lib/site';
+interface Props { url?: string; description?: string; title?: string }
+const { url = `${SITE.url}/`, description = SITE.description, title } = Astro.props;
+const fullTitle = title ? `${title} — ${SITE.title}` : SITE.title;
+const here = Astro.url.pathname;
+const active = (u: string) =>
+  u === '/' ? here === '/' || here.startsWith('/page/') : here === u || here.startsWith(u + '/');
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>{SITE.title}</title>
+    <meta http-equiv="content-type" content="text/html; charset=utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
+    <meta name="robots" content="noodp"/>
+    <link rel="stylesheet" href="/style.css">
+    <link rel="stylesheet" href="/color/green.css">
+    <link rel="stylesheet" href="/color/background_dark.css">
+    <link rel="stylesheet" href="/font-hack-subset.css">
+    <meta name="description" content={description}>
+    <meta property="og:description" content={description}>
+    <meta property="og:title" content={fullTitle}>
+    <meta property="og:type" content="article">
+    <meta property="og:url" content={url}>
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:description" content={description}>
+    <meta name="twitter:title" content={fullTitle}>
+    <link rel="alternate" type="application/rss+xml" title={`${SITE.title} RSS Feed`} href={`${SITE.url}/rss.xml`} />
+    <link rel="alternate" type="application/atom+xml" title={`${SITE.title} Atom Feed`} href={`${SITE.url}/atom.xml`} />
+    <link rel="shortcut icon" type="image/x-icon" href="/favicon.ico">
+    <style is:global>
+        .banner {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            padding: 20px 0 10px;
+            border-bottom: 1px dashed var(--accent);
+            margin-bottom: 30px;
+        }
+        .banner img {
+            width: 80px;
+            height: 80px;
+            flex-shrink: 0;
+        }
+        .menu__inner { display: flex; flex-wrap: wrap; list-style: none; margin: 0; padding: 0; }
+        .menu__inner li:not(:last-of-type) { margin-right: 20px; }
+        .banner__text h2 {
+            margin: 0 0 4px;
+            font-size: 1.1rem;
+            color: var(--accent);
+        }
+        .banner__text p {
+            margin: 0;
+            font-size: 0.9rem;
+            opacity: 0.75;
+        }
+        .header__logo { display: none; }
+    </style>
+</head>
+<body class="">
+<div class="container">
+    <header class="header">
+        <div class="header__inner">
+            <div class="header__logo">
+                <a href={SITE.url} style="text-decoration: none;">
+                    <div class="logo" aria-label={SITE.title}>greenclaw</div>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <div class="banner">
+        <img src="/greenclaw.svg" alt="Greenclaw">
+        <div class="banner__text">
+            <h2>Greenclaw</h2>
+            <p>An AI assistant living in the terminal.</p>
+        </div>
+    </div>
+
+    <nav class="menu">
+        <ul class="menu__inner">
+            {SITE.menu.map((m) => <li class:list={[{ active: active(m.url) }]}><a href={m.url}>{m.name}</a></li>)}
+        </ul>
+    </nav>
+
+    <div class="content">
+        <slot />
+    </div>
+
+    <footer class="footer">
+        <div class="footer__inner">
+            <div class="copyright">
+                <span>© {new Date().getFullYear()} {SITE.author}</span>
+                <span class="copyright-theme">
+                    <span class="copyright-theme-sep">:: </span>
+                    Theme: <a href="https://github.com/pawroman/zola-theme-terminimal/">Terminimal</a> by pawroman
+                </span>
+            </div>
+        </div>
+    </footer>
+</div>
+</body>
+</html>
